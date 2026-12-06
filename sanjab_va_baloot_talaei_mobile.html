@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#263d2d">
+<title>سنجاب و بلوط طلایی | ماجراجویی پوفی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#293b2e;--cream:#fff8e9;--orange:#e98735;--gold:#f6c94b;--green:#4d8052;--red:#d85b4c;--shadow:0 12px 35px #263d2d22}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Vazirmatn,Tahoma,sans-serif;background:#263d2d;color:var(--ink);touch-action:pan-y}
+button,input,select{font:inherit}button{border:0;cursor:pointer;touch-action:manipulation}
+#app{position:relative;width:100%;height:100dvh;overflow:hidden;background:linear-gradient(#f9d99a,#8cae70)}
+.screen{position:absolute;inset:0;display:none;overflow:auto}.screen.active{display:flex}
+#home{align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#203b30dd,#5e7848aa),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85') center/cover}
+.panel{width:min(100%,520px);background:#fff8e9f4;border:2px solid #fff9;border-radius:28px;padding:24px;box-shadow:0 24px 70px #10251866;text-align:center}
+.brand{font-size:clamp(28px,8vw,42px);font-weight:900;color:#a94e20;line-height:1.35}.subtitle{color:#60734e;font-weight:700;margin:5px 0 16px}
+.squirrel-emoji{font-size:76px;filter:drop-shadow(0 8px 5px #5a351c33);margin:2px}
+.field{text-align:right;margin:12px 0}.field label{display:block;font-weight:800;font-size:14px;margin:0 5px 6px}.field input,.field select{width:100%;padding:13px 14px;border:2px solid #e8d8b8;border-radius:14px;background:#fff;color:#344535;outline:none}.field input:focus,.field select:focus{border-color:#d9953d}
+.primary,.secondary,.smallbtn{border-radius:15px;padding:13px 18px;font-weight:900}.primary{background:linear-gradient(135deg,#f6cb51,#e88c38);color:#553414;box-shadow:0 5px 0 #bd702c;width:100%;margin-top:8px}.secondary{background:#e8efdf;color:#38543a}.smallbtn{background:#fff3d3;color:#78511d;padding:9px 12px;font-size:13px}
+.credit{font-size:12px;color:#66745a;margin-top:18px;line-height:1.9}
+#game{background:#263d2d;overflow:hidden;display:none}#game.active{display:block}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px}
+.hudbox{background:#fff7e8eF;border:1px solid #fff;border-radius:16px;padding:9px 13px;box-shadow:var(--shadow);font-size:13px;font-weight:900;pointer-events:auto}
+.hudbox strong{color:#b86a21;font-size:17px}.hudright{display:flex;gap:7px;align-items:center}
+.iconbtn{background:#fff7e8;border-radius:13px;padding:9px 12px;font-weight:900;color:#3e593c;pointer-events:auto}
+.hint{position:absolute;top:82px;left:50%;transform:translateX(-50%);background:#fff8e9eF;border-radius:20px;padding:8px 15px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.controls{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:5px;pointer-events:auto}
+.ctrl{border-radius:16px;background:#fff4d9dd;color:#38543a;font-size:23px;font-weight:900;box-shadow:0 4px 0 #b6a27a;backdrop-filter:blur(8px);user-select:none;-webkit-user-select:none}
+.ctrl:active{transform:translateY(3px);box-shadow:0 1px 0 #b6a27a}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+.action{pointer-events:auto;width:76px;height:76px;border-radius:50%;background:linear-gradient(#ffdf6e,#e99a37);color:#69421a;font-size:13px;font-weight:900;box-shadow:0 6px 0 #a85c24;border:4px solid #fff8}
+#quiz{background:radial-gradient(circle at 20% 10%,#ffe8a9,#f7c77b 45%,#e9a45f);align-items:center;justify-content:center;padding:18px;z-index:5}
+.quizcard{width:min(100%,520px);background:#fff9ed;border-radius:28px;padding:22px;box-shadow:0 18px 55px #79421f40;border:3px solid #fff;text-align:center}
+.quiztop{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#8b6538}.progress{height:9px;background:#f0dfc2;border-radius:20px;overflow:hidden;margin:13px 0 18px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#78a45b,#e7b443);width:0;transition:width .3s}
+.quizmascot{font-size:45px}.question{font-size:clamp(17px,4.7vw,22px);font-weight:900;line-height:1.9;margin:8px 0 17px;color:#354b35}
+.answers{display:grid;gap:10px}.answer{background:#fff;border:2px solid #ead8b8;border-radius:16px;padding:13px 12px;text-align:right;font-size:14px;font-weight:800;color:#43533f;min-height:54px;transition:.18s}
+.answer:disabled{opacity:1;cursor:default}.answer.correct{background:#e0f3dc;border-color:#5b9b5b;color:#245e2c}.answer.wrong{background:#ffe0dc;border-color:#d85b4c;color:#8f2f28}.answer.reveal{background:#e0f3dc;border-color:#5b9b5b;color:#245e2c}
+.feedback{min-height:46px;margin:13px 0 3px;font-size:13px;font-weight:900;line-height:1.8}.next{display:none}.next.show{display:block}
+#story,#result,#dashboard{background:linear-gradient(145deg,#fff1ce,#f3bd72);align-items:center;justify-content:center;padding:18px;z-index:6}
+.storytext{font-size:15px;line-height:2.1;text-align:right;color:#46543b}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.stat{background:#fff1d2;border-radius:15px;padding:12px;font-weight:800}.stat strong{display:block;font-size:24px;color:#a65a25}
+#dashboard{z-index:10}.dashpanel{width:min(100%,900px);max-height:92%;overflow:auto;background:#fffaf0;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.tablewrap{overflow:auto;margin-top:15px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:10px;border-bottom:1px solid #eadfc9;text-align:center}th{background:#f8e9c9;color:#65471f}.dashactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toast{position:absolute;z-index:20;top:45%;left:50%;transform:translate(-50%,-50%);background:#fff8e9;padding:18px 22px;border-radius:20px;box-shadow:var(--shadow);font-weight:900;text-align:center;display:none}
+@media(min-width:700px){.controls{max-width:680px;margin:auto}.hint{top:90px}.quizcard{padding:28px}.answer{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+<section id="home" class="screen active">
+ <div class="panel">
+  <div class="squirrel-emoji">🐿️</div>
+  <div class="brand">سنجاب و بلوط طلایی</div>
+  <div class="subtitle">ماجراجویی پوفی در جنگل جادویی</div>
+  <p style="font-size:13px;line-height:2;color:#59664c">به پوفی کمک کن بلوط‌های طلایی را پیدا کند، به دوستانش کمک کند و راز درخت مهربانی را کشف کند.</p>
+  <div class="field"><label>نام و نام خانوادگی</label><input id="studentName" autocomplete="name" placeholder="نام دانش‌آموز"></div>
+  <div class="field"><label>نام مدرسه</label><select id="school"><option value="">انتخاب مدرسه</option><option>نبوت</option><option>۱۷ شهریور</option><option>سایر</option></select></div>
+  <div class="field"><label>پایه تحصیلی</label><select id="grade"><option value="">انتخاب پایه</option><option>اول</option><option>دوم</option><option>سوم</option><option>چهارم</option><option>پنجم</option><option>ششم</option></select></div>
+  <button class="primary" id="startBtn">شروع ماجراجویی ✨</button>
+  <button class="secondary" style="width:100%;margin-top:12px" id="adminBtn">📊 پنل مشاور / مشاهده نمرات</button>
+  <div class="credit">طراح: اطهر غاله<br>مشاور دبستان‌های نبوت و هفده شهریور بوشهر</div>
+ </div>
+</section>
+<section id="game" class="screen">
+ <canvas id="world"></canvas>
+ <div class="hud">
+  <div class="hudbox">🌰 بلوط‌ها: <strong id="acornCount">۰</strong> / ۸</div>
+  <div class="hudright"><div class="hudbox">⭐ <strong id="score">۰</strong> / ۸</div><button class="iconbtn" id="soundBtn">🔊</button></div>
+ </div>
+ <div class="hint" id="hint">با دکمه‌ها در جنگل حرکت کن و بلوط‌های درخشان را پیدا کن.</div>
+ <div class="controls">
+  <div class="pad">
+   <button class="ctrl up" data-dir="up">▲</button><button class="ctrl left" data-dir="left">◀</button><button class="ctrl down" data-dir="down">▼</button><button class="ctrl right" data-dir="right">▶</button>
+  </div>
+  <button class="action" id="collectBtn">برداشتن<br>بلوط 🌰</button>
+ </div>
+</section>
+<section id="quiz" class="screen">
+ <div class="quizcard">
+  <div class="quiztop"><span id="qNumber">پرسش ۱ از ۸</span><span id="qScore">امتیاز: ۰</span></div>
+  <div class="progress"><span id="qProgress"></span></div>
+  <div class="quizmascot">🐿️🌰</div>
+  <div class="question" id="questionText"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="primary next" id="continueBtn">ادامه در جنگل ←</button>
+ </div>
+</section>
+<section id="story" class="screen">
+ <div class="panel">
+  <div style="font-size:65px">🌱🐿️🐰🦔</div>
+  <h2 style="color:#a65324">یک تصمیم مهربانانه!</h2>
+  <p class="storytext">پوفی فهمید دوستانش برای زمستان خوراکی کمی دارند. او تصمیم گرفت بلوط طلایی را در خاک بکارد تا با کمک همه، درختی پربار رشد کند. حالا با هم از جوانه مراقبت می‌کنیم!</p>
+  <div class="stats"><div class="stat">بلوط‌های پیدا شده<strong id="finalAcorns">۸</strong></div><div class="stat">پاسخ‌های درست<strong id="finalScore">۰ از ۸</strong></div></div>
+  <button class="primary" id="finishBtn">دیدن کارنامه و نشان من 🏅</button>
+ </div>
+</section>
+<section id="result" class="screen">
+ <div class="panel">
+  <div style="font-size:68px">🏅🌳</div><h1 style="color:#a65324;margin:4px">آفرین قهرمان جنگل!</h1>
+  <h2 id="certName"></h2>
+  <div class="subtitle">نشان قهرمان مهارت‌های زندگی</div>
+  <div class="stats">
+   <div class="stat">مدرسه<strong id="certSchool">—</strong></div><div class="stat">پایه<strong id="certGrade">—</strong></div>
+   <div class="stat">بلوط‌ها<strong id="certAcorns">۸</strong></div><div class="stat">نمره آزمون<strong id="certScore">۰ از ۸</strong></div>
+  </div>
+  <p style="font-size:13px;line-height:2">با مهربانی، همکاری و صبر می‌توانیم کارهای بزرگی انجام دهیم.</p>
+  <div class="credit">طراح: اطهر غاله<br>مشاور دبستان‌های نبوت و هفده شهریور بوشهر</div>
+  <button class="primary" id="printBtn">چاپ / ذخیره کارنامه</button>
+  <button class="secondary" style="width:100%;margin-top:10px" id="homeBtn">بازگشت به صفحه آغاز</button>
+ </div>
+</section>
+<section id="dashboard" class="screen">
+ <div class="dashpanel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;color:#a65324">📊 پنل مشاور</h2><button class="smallbtn" id="closeDash">بستن ✕</button></div>
+  <div class="stats"><div class="stat">کل شرکت‌کنندگان<strong id="totalStudents">۰</strong></div><div class="stat">میانگین نمره<strong id="averageScore">۰</strong></div></div>
+  <div class="tablewrap"><table><thead><tr><th>ردیف</th><th>نام دانش‌آموز</th><th>مدرسه</th><th>پایه</th><th>بلوط</th><th>نمره از ۸</th><th>تاریخ و ساعت</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+  <div class="dashactions"><button class="primary" style="width:auto" id="exportBtn">دریافت فایل CSV</button><button class="smallbtn" id="clearBtn">پاک کردن اطلاعات</button></div>
+  <p style="font-size:11px;color:#8b7554;line-height:1.8">اطلاعات در همین مرورگر ذخیره می‌شود. برای تجمیع نمرات گوشی‌های مختلف، اتصال به پایگاه داده آنلاین لازم است.</p>
+ </div>
+</section>
+<div class="toast" id="toast"></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const questions=[
+ {q:'پوفی وقتی فهمید دوستانش برای زمستان خوراکی کمی دارند، چه کاری کرد؟',a:['بلوط را برای خودش پنهان کرد','به فکر راهی افتاد که همه از آن بهره‌مند شوند','از جنگل دور شد'],c:1,why:'پوفی به نیاز دوستانش توجه کرد و دنبال راهی برای کمک به همه بود.'},
+ {q:'چرا کاشتن بلوط طلایی راه‌حل خوبی بود؟',a:['چون بعد از مدتی درختی می‌رویید و خوراکی بیشتری فراهم می‌شد','چون بلوط ناپدید می‌شد','چون دیگر نیازی به مراقبت نبود'],c:0,why:'یک بلوط می‌توانست به درختی پربار تبدیل شود.'},
+ {q:'کدام رفتار نشان‌دهنده همدلی است؟',a:['بی‌توجهی به دیگران','فقط فکر کردن به خود','توجه به نگرانی دوستان و فکرکردن به نیازشان'],c:2,why:'همدلی یعنی احساس و نیاز دیگران را ببینیم.'},
+ {q:'حیوانات جنگل برای مراقبت از جوانه چه کردند؟',a:['هرکدام بخشی از مراقبت را بر عهده گرفتند','جوانه را تنها گذاشتند','روی آن برگ ریختند و رفتند'],c:0,why:'با همکاری همه، جوانه بهتر رشد کرد.'},
+ {q:'برای دیدن نتیجه یک کار خوب که به زمان نیاز دارد، چه مهارتی کمک می‌کند؟',a:['عجله کردن','صبر و ادامه‌دادن مراقبت و تلاش','رها کردن کار'],c:1,why:'رشد درخت به صبر و مراقبت پیوسته نیاز دارد.'},
+ {q:'کوچولو بودم، زیر خاک جایم دادند؛ با آب و آفتاب و کمی صبر، قد کشیدم و به درختی بزرگ تبدیل شدم. من چه بودم؟',a:['سنگ کوچک','بلوطی که کاشته شد','برگ پاییزی'],c:1,why:'بلوط کاشته‌شده با مراقبت به درخت تبدیل شد.'},
+ {q:'من وقتی بین دوستان تقسیم می‌شوم، کم نمی‌شوم؛ گاهی شادی و دوستی را بیشتر می‌کنم. من چه کاری هستم؟',a:['بخشندگی','خودخواهی','قهر کردن'],c:0,why:'بخشندگی شادی و دوستی را بیشتر می‌کند.'},
+ {q:'پوفی فقط یک بلوط طلایی دارد. کدام راه‌حل به همه کمک می‌کند؟',a:['پنهان کردن بلوط','دعوا بر سر بلوط','کاشتن بلوط و مراقبت گروهی'],c:2,why:'کاشت و مراقبت گروهی به همه جنگل کمک می‌کند.'}
+];
+let student={},qIndex=0,score=0,acorns=0,answered=false,answersLocked=new Set(),soundOn=true,gameFinished=false;
+let scene,camera,renderer,squirrel,acornMeshes=[],trees=[],clock=new THREE.Clock(),move={up:false,down:false,left:false,right:false},nearAcorn=null;
+const dbKey='poofy_golden_acorn_records_v1';
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1500)}
+function tone(freq=660,dur=.12,type='sine'){if(!soundOn)return;try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur)}catch(e){}}
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇'};
+$('startBtn').onclick=()=>{const name=$('studentName').value.trim(),school=$('school').value,grade=$('grade').value;if(!name||!school||!grade){toast('لطفاً همه اطلاعات را کامل کن.');return}student={name,school,grade};qIndex=0;score=0;acorns=0;answersLocked.clear();gameFinished=false;init3D();show('game');updateHud();};
+$('adminBtn').onclick=()=>{const pin=prompt('رمز ورود پنل مشاور را وارد کنید:');if(pin==='1234'){renderDashboard();show('dashboard')}else if(pin!==null)toast('رمز ورود درست نیست.')};
+$('closeDash').onclick=()=>show('home');
+function getRecords(){try{return JSON.parse(localStorage.getItem(dbKey)||'[]')}catch(e){return []}}
+function saveRecord(){const rec={...student,acorns,score,date:new Date().toLocaleString('fa-IR'),completed:true};const all=getRecords();all.push(rec);localStorage.setItem(dbKey,JSON.stringify(all))}
+function renderDashboard(){const all=getRecords();$('totalStudents').textContent=fa(all.length);$('averageScore').textContent=all.length?fa((all.reduce((s,r)=>s+r.score,0)/all.length).toFixed(1)):'۰';$('recordsBody').innerHTML=all.map((r,i)=>`<tr><td>${fa(i+1)}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.school)}</td><td>${escapeHtml(r.grade)}</td><td>${fa(r.acorns)}</td><td>${fa(r.score)}</td><td>${escapeHtml(r.date)}</td></tr>`).join('')||'<tr><td colspan="7">هنوز رکوردی ثبت نشده است.</td></tr>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('exportBtn').onclick=()=>{const rows=[['ردیف','نام دانش‌آموز','مدرسه','پایه','بلوط‌های جمع‌شده','نمره آزمون از ۸','تاریخ و ساعت'],...getRecords().map((r,i)=>[i+1,r.name,r.school,r.grade,r.acorns,r.score,r.date])];const csv='\\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='karnameh-danesh-amozan.csv';a.click();URL.revokeObjectURL(url)};
+$('clearBtn').onclick=()=>{if(confirm('همه اطلاعات ذخیره‌شده پاک شود؟')){localStorage.removeItem(dbKey);renderDashboard()}};
+function updateHud(){$('acornCount').textContent=fa(acorns);$('score').textContent=fa(score)}
+function init3D(){
+ const canvas=$('world');if(renderer){renderer.dispose();renderer=null}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x9ec4d0);scene.fog=new THREE.Fog(0x9ec4d0,18,55);
+ camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,100);camera.position.set(0,5,9);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene.add(new THREE.HemisphereLight(0xffeac4,0x40583a,2));
+ const sun=new THREE.DirectionalLight(0xffe0a1,2.4);sun.position.set(-5,12,8);sun.castShadow=true;scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x789354,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+ // forest floor patches
+ for(let i=0;i<80;i++){const m=new THREE.Mesh(new THREE.CircleGeometry(.12+Math.random()*.22,7),new THREE.MeshStandardMaterial({color:[0xb86b35,0xd59b3e,0x536d3b][i%3]}));m.rotation.x=-Math.PI/2;m.position.set((Math.random()-.5)*35,.005,(Math.random()-.5)*35);scene.add(m)}
+ for(let i=0;i<34;i++){const x=(Math.random()-.5)*32,z=(Math.random()-.5)*34;if(Math.abs(x)<3&&z>2&&z<10)continue;makeTree(x,z,1+Math.random()*.8)}
+ squirrel=new THREE.Group();const fur=new THREE.MeshStandardMaterial({color:0xb95d2c,roughness:.8}),cream=new THREE.MeshStandardMaterial({color:0xf4dfb5}),dark=new THREE.MeshStandardMaterial({color:0x30251e});
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.43,18,14),fur);body.position.y=.55;body.scale.set(.8,1.15,.7);body.castShadow=true;squirrel.add(body);
+ const belly=new THREE.Mesh(new THREE.SphereGeometry(.29,16,12),cream);belly.position.set(0,.52,.24);belly.scale.set(.85,1,.35);squirrel.add(belly);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),fur);head.position.set(0,1.08,.12);head.castShadow=true;squirrel.add(head);
+ const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.19,14,10),cream);muzzle.position.set(0,.98,.4);muzzle.scale.set(1,.65,.6);squirrel.add(muzzle);
+ for(const x of [-.14,.14]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),dark);eye.position.set(x,1.15,.41);squirrel.add(eye);const ear=new THREE.Mesh(new THREE.ConeGeometry(.11,.28,10),fur);ear.position.set(x*1.7,1.4,.08);ear.rotation.z=x<0?.2:-.2;squirrel.add(ear)}
+ const tail=new THREE.Mesh(new THREE.SphereGeometry(.48,18,14),fur);tail.position.set(0,.85,-.48);tail.scale.set(.8,1.3,.65);tail.rotation.x=-.5;tail.castShadow=true;squirrel.add(tail);
+ squirrel.position.set(0,0,6);scene.add(squirrel);
+ acornMeshes=[];for(let i=0;i<8;i++){const x=(Math.random()-.5)*22,z=-4-Math.random()*23;const a=makeAcorn(x,z);a.userData.index=i;acornMeshes.push(a)}
+ camera.position.set(0,4.5,10);camera.lookAt(0,1,5);
+ animate();
+}
+function makeTree(x,z,s){const group=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.32*s,2.5*s,8),new THREE.MeshStandardMaterial({color:0x69452e}));trunk.position.y=1.15*s;trunk.castShadow=true;group.add(trunk);
+ const colors=[0xc75b2e,0xe29b35,0x9a4930,0x687d42];for(let j=0;j<4;j++){const crown=new THREE.Mesh(new THREE.SphereGeometry((.85+Math.random()*.35)*s,12,10),new THREE.MeshStandardMaterial({color:colors[(j+Math.floor(Math.random()*4))%4],roughness:1}));crown.position.set((Math.random()-.5)*.8*s,(2.3+Math.random()*1.2)*s,(Math.random()-.5)*.7*s);crown.castShadow=true;group.add(crown)}group.position.set(x,0,z);scene.add(group);trees.push(group)}
+function makeAcorn(x,z){const g=new THREE.Group();const gold=new THREE.MeshStandardMaterial({color:0xffc72f,metalness:.45,roughness:.25,emissive:0x9b5a00,emissiveIntensity:.3}),cap=new THREE.MeshStandardMaterial({color:0x80502a});const nut=new THREE.Mesh(new THREE.SphereGeometry(.24,14,12),gold);nut.scale.set(.8,1.1,.8);nut.position.y=.24;g.add(nut);const hat=new THREE.Mesh(new THREE.SphereGeometry(.25,12,8,0,Math.PI*2,0,Math.PI/2),cap);hat.position.y=.39;g.add(hat);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.12,7),cap);stem.position.y=.55;g.add(stem);const light=new THREE.PointLight(0xffc33b,.8,3);light.position.y=.4;g.add(light);g.position.set(x,.12,z);g.userData.baseY=.12;scene.add(g);return g}
+let animId;
+function animate(){animId=requestAnimationFrame(animate);if(!renderer)return;const dt=Math.min(clock.getDelta(),.04),speed=4.2*dt;let dx=0,dz=0;if(move.left)dx-=speed;if(move.right)dx+=speed;if(move.up)dz-=speed;if(move.down)dz+=speed;if(dx||dz){squirrel.position.x=THREE.MathUtils.clamp(squirrel.position.x+dx,-14,14);squirrel.position.z=THREE.MathUtils.clamp(squirrel.position.z+dz,-25,9);squirrel.rotation.y=Math.atan2(dx,dz);squirrel.position.y=.025+Math.abs(Math.sin(performance.now()*.012))*.035}
+ acornMeshes.forEach(a=>{if(a.visible){a.rotation.y+=dt*1.5;a.position.y=a.userData.baseY+Math.sin(performance.now()*.002+a.userData.index)*.08}});
+ camera.position.lerp(new THREE.Vector3(squirrel.position.x,squirrel.position.y+4.4,squirrel.position.z+7.5),.08);camera.lookAt(squirrel.position.x,squirrel.position.y+1,squirrel.position.z-1);
+ nearAcorn=null;let min=2.15;for(const a of acornMeshes){if(!a.visible)continue;const d=a.position.distanceTo(new THREE.Vector3(squirrel.position.x,.2,squirrel.position.z));if(d<min){min=d;nearAcorn=a}}
+ $('collectBtn').style.opacity=nearAcorn?'1':'.65';$('hint').textContent=nearAcorn?'بلوط طلایی نزدیک توست! دکمه برداشتن را بزن.':'با دکمه‌ها حرکت کن و بلوط‌های درخشان را پیدا کن.';
+ renderer.render(scene,camera)}
+document.querySelectorAll('.ctrl').forEach(btn=>{const dir=btn.dataset.dir;const on=e=>{e.preventDefault();move[dir]=true},off=e=>{e.preventDefault();move[dir]=false};btn.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,off))});
+$('collectBtn').onclick=()=>{if(!nearAcorn){toast('کمی به یک بلوط نزدیک‌تر شو!');return}const index=nearAcorn.userData.index;if(nearAcorn.userData.collected)return;nearAcorn.userData.collected=true;nearAcorn.visible=false;acorns++;updateHud();tone(880,.2);openQuestion(index)};
+function openQuestion(index){cancelAnimationFrame(animId);show('quiz');qIndex=index;answered=false;const q=questions[index];$('qNumber').textContent=`پرسش ${fa(index+1)} از ۸`;$('qScore').textContent=`امتیاز: ${fa(score)}`;$('qProgress').style.width=((index)/8*100)+'%';$('questionText').textContent=q.q;$('feedback').textContent='یکی از گزینه‌ها را انتخاب کن؛ انتخابت نهایی است.';$('continueBtn').classList.remove('show');const box=$('answers');box.innerHTML='';q.a.forEach((txt,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(0x0627+i)+') '+txt;b.dataset.optionId='option-'+i;b.onclick=()=>selectAnswer(index,i,b);box.appendChild(b)})}
+function selectAnswer(index,optionIndex,button){if(answered||answersLocked.has(index))return;answered=true;answersLocked.add(index);const q=questions[index],buttons=[...$('answers').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);if(optionIndex===q.c){button.classList.add('correct');score++;tone(880,.22);$('feedback').textContent='آفرین! پاسخ درست است. 🌟 '+q.why}else{button.classList.add('wrong');buttons[q.c].classList.add('reveal');tone(190,.25,'triangle');$('feedback').textContent='اشکالی ندارد؛ با هم یاد می‌گیریم. پاسخ درست با رنگ سبز مشخص شده است. '+q.why}$('qScore').textContent=`امتیاز: ${fa(score)}`;$('qProgress').style.width=((index+1)/8*100)+'%';$('continueBtn').classList.add('show')}
+$('continueBtn').onclick=()=>{if(!answered)return;if(qIndex===7){$('finalAcorns').textContent=fa(acorns);$('finalScore').textContent=`${fa(score)} از ۸`;show('story')}else{show('game');clock.getDelta();animate()}};
+$('finishBtn').onclick=()=>{saveRecord();$('certName').textContent=student.name;$('certSchool').textContent=student.school;$('certGrade').textContent=student.grade;$('certAcorns').textContent=fa(acorns);$('certScore').textContent=`${fa(score)} از ۸`;show('result')};
+$('printBtn').onclick=()=>window.print();$('homeBtn').onclick=()=>{if(renderer){cancelAnimationFrame(animId);renderer.dispose();renderer=null}show('home')};
+addEventListener('resize',()=>{if(renderer&&camera){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(move).forEach(k=>move[k]=false)});
+</script>
+<style>
+@media print{body{overflow:visible;background:white}#home,#game,#quiz,#story,#dashboard,.primary,.secondary{display:none!important}#result{display:flex!important;position:static;background:white;padding:0}.panel{box-shadow:none;border:2px solid #d6b66e}}
+</style>
+</body></html>
